@@ -4,9 +4,10 @@ on:
   workflow_dispatch:
   # Run at 7:00 UTC every day
   schedule:
-    - cron: "0 7 * * *"
+    - cron: '0 7 * * *'
 jobs:
   aws_costs:
+    if: ${{ secrets.COST_AWS_ACCESS_KEY != '' && secrets.COST_AWS_SECRET_KEY != '' && secrets.COST_AWS_REGION != '' && secrets.SLACK_COST_CHANNEL != '' && secrets.SLACK_TOKEN != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Get Costs
