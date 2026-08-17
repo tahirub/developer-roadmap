@@ -8,6 +8,7 @@ on:
 jobs:
   aws_costs:
     if: ${{ secrets.COST_AWS_ACCESS_KEY != '' && secrets.COST_AWS_SECRET_KEY != '' && secrets.COST_AWS_REGION != '' && secrets.SLACK_COST_CHANNEL != '' && secrets.SLACK_TOKEN != '' }}
+    permissions: {}
     runs-on: ubuntu-latest
     steps:
       - name: Get Costs
